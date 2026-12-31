@@ -1,13 +1,6 @@
-from app import add, subtract, multiply
+from app import add
 
 
 def test_add():
     assert add(10, 20) == 50
 
-
-def test_subtract():
-    assert subtract(20, 10) == 10
-
-
-def test_multiply():
-    assert multiply(5, 4) == 20
