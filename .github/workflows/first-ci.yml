@@ -1,33 +1,55 @@
 
-name: My First CI Pipeline
+name: RAGInsight Learning CI
 
 on:
   push:
     branches:
       - main
 
-  pull_request:
-    branches:
-      - main
-
   workflow_dispatch:
 
 jobs:
-  first-job:
+
+  backend-check:
+    name: Backend Check
+    runs-on: ubuntu-latest
+
+    env:
+      APP_NAME: RAGInsight
+      ENVIRONMENT: testing
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display application details
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Backend check
+        run: echo "Backend check passed"
+
+  frontend-check:
+    name: Frontend Check
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Print welcome message
-        run: echo "Welcome to CI/CD!"
+      - name: Frontend check
+        run: echo "Frontend check passed"
 
-      - name: Check current directory
-        run: pwd
+  pipeline-summary:
+    name: Pipeline Summary
+    runs-on: ubuntu-latest
 
-      - name: Display files
-        run: ls -la
+    needs:
+      - backend-check
+      - frontend-check
 
-      - name: Pipeline completed
-        run: echo "All steps executed successfully"
+    steps:
+      - name: Display final result
+        if: success()
+        run: echo "All checks completed successfully!"
